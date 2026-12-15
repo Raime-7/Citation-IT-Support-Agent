@@ -1,0 +1,41 @@
+# ---- Secrets: never commit API keys ----
+.env
+.env.*
+!.env.example
+
+# ---- Runtime output created by the agent ----
+agent_audit.jsonl
+*.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+build/
+dist/
+.Python
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- Test and lint caches ----
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Playwright ----
+playwright-report/
+test-results/
+
+# ---- Editors and OS files ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
