@@ -1,9 +1,27 @@
+<div align="center">
+
 # Windows IT-Support Agent
 
-An autonomous troubleshooting agent for **Windows 11**. You describe a problem in plain English (for example `no sound from speakers` or `what is my default gateway?`). The agent plans a fix, asks you to approve it, runs it in PowerShell or a real Chromium browser, checks the result, and keeps going until the problem is solved or it needs your help.
+**An autonomous troubleshooting agent for Windows 11**
+
+Describe a problem in plain English. The agent plans a fix, asks you to approve it,
+runs it in PowerShell or a real Chromium browser, checks the result, and keeps going
+until the problem is solved — or it needs your help.
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.3.3-7C5CFF?logo=langchain&logoColor=white&style=for-the-badge)](https://github.com/langchain-ai/langgraph)
+[![Playwright](https://img.shields.io/badge/Playwright-1.66-22D3EE?logo=playwright&logoColor=white&style=for-the-badge)](https://playwright.dev/python/)
+[![Windows](https://img.shields.io/badge/Platform-Windows%2011-0078D4?logo=windows11&logoColor=white&style=for-the-badge)]()
+[![LLM](https://img.shields.io/badge/LLM-OpenRouter-F472B6?style=for-the-badge)](https://openrouter.ai/)
+
+[Overview](#what-the-agent-is) · [Capabilities](#core-capabilities) · [Architecture](#how-the-agent-works-architecture) ·
+[Install](#installation) · [Usage](#usage) · [Safety](#safety-model) · [Tests](#testing-and-evaluations)
+
+</div>
 
 It is built with [LangGraph](https://github.com/langchain-ai/langgraph) (a state-machine framework for agents), a tool-calling LLM (OpenRouter by default, but any provider works), and [Playwright](https://playwright.dev/python/) for browser automation.
 
+> [!WARNING]
 > **Safety first.** The agent can change system settings, install software, and (with your approval) run commands that delete or reboot. Read every approval screen before you press `a`.
 
 ---
@@ -40,6 +58,17 @@ Most "AI helpers" answer questions. This one **does the work**, the way a carefu
 4. **Learns from results.** Each command's output is fed back to the planner, which decides the next step. Failed approaches are remembered and never repeated.
 5. **Knows when to stop.** It has hard budgets for actions and failures. When it gets stuck, or needs information only you have (for example, "can you hear a test tone now?"), it asks instead of guessing.
 6. **Reports honestly.** The final status is one of `SUCCESS`, `UNVERIFIED`, `NOT RESOLVED`, `CANCELLED`, `STOPPED`, or `DONE`. It never claims success without evidence.
+
+### Final status badges
+
+| Status | Badge | Meaning |
+|---|---|---|
+| `SUCCESS` | ![SUCCESS](https://img.shields.io/badge/SUCCESS-34D399?style=for-the-badge&labelColor=0F172A) | Fix verified, or the diagnostic answered the task |
+| `UNVERIFIED` | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-FBBF24?style=for-the-badge&labelColor=0F172A) | A change ran, but no successful check confirmed it |
+| `NOT RESOLVED` | ![NOT RESOLVED](https://img.shields.io/badge/NOT_RESOLVED-F87171?style=for-the-badge&labelColor=0F172A) | The agent could not fix the problem |
+| `CANCELLED` | ![CANCELLED](https://img.shields.io/badge/CANCELLED-F472B6?style=for-the-badge&labelColor=0F172A) | You stopped the task |
+| `STOPPED` | ![STOPPED](https://img.shields.io/badge/STOPPED-94A3B8?style=for-the-badge&labelColor=0F172A) | The agent paused and you chose to end it |
+| `DONE` | ![DONE](https://img.shields.io/badge/DONE-22D3EE?style=for-the-badge&labelColor=0F172A) | Finished a read-only task or hit a repeat guard |
 
 ---
 
@@ -492,11 +521,15 @@ The agent is powerful, so safety is layered:
 
 **Important:** the destructive list is a *light* guardrail based on pattern matching, not a security boundary. A determined or confused model can write the same action in a different form. Keep the agent under a standard (non-admin) account when you can, and back up before major changes. You can delete the `DESTRUCTIVE` line to turn the guardrail off, but do not do that on a machine you care about.
 
+> [!CAUTION]
+> Treat the `DESTRUCTIVE` regex as a helpful seatbelt, not a lock. Pattern matching can be bypassed by unusual command forms — always review approvals and keep backups.
+
 ---
 
 ## Audit log
 
-Each executed action appends one JSON line to `agent_audit.jsonl`:
+> [!TIP]
+> Every executed action appends one JSON line to `agent_audit.jsonl`:
 
 ```json
 {"time": "2026-12-14T16:02:11", "type": "powershell", "command": "Start-Service Audiosrv", "ok": true}
@@ -559,9 +592,10 @@ These check that the real model starts with a **read-only diagnostic** and stays
 
 ## Publishing to GitHub
 
-### Before your first commit: rotate the API key
-
-The `.env` file you shared earlier contained a real OpenRouter key. Treat it as **compromised**:
+> [!IMPORTANT]
+> **Before your first commit: rotate the API key**
+>
+> The `.env` file you shared earlier contained a real OpenRouter key. Treat it as **compromised**:
 
 1. Go to your OpenRouter dashboard and **revoke** that key.
 2. Create a new key and put it only in your local `.env`.
@@ -593,13 +627,14 @@ Commit `.env.example` (with placeholders only) so others know which settings to 
 
 ## Limitations and roadmap
 
-**Current limitations**
-- Windows only. Commands are Windows PowerShell 5.1 and Windows-specific APIs.
-- Browser tasks run with a visible window (`headless=False`), so a person can see what happens.
-- The planner sees a short history, so very long sessions can lose early context.
-- Memory is per run; nothing is learned across sessions yet.
-- Success for audio, display, and similar hardware still needs your confirmation through `AskUser`.
-- The destructive guardrail is pattern-based and can be bypassed by unusual command forms.
+> [!NOTE]
+> **Current limitations**
+> - Windows only. Commands are Windows PowerShell 5.1 and Windows-specific APIs.
+> - Browser tasks run with a visible window (`headless=False`), so a person can see what happens.
+> - The planner sees a short history, so very long sessions can lose early context.
+> - Memory is per run; nothing is learned across sessions yet.
+> - Success for audio, display, and similar hardware still needs your confirmation through `AskUser`.
+> - The destructive guardrail is pattern-based and can be bypassed by unusual command forms.
 
 **Ideas for next steps**
 - A persistent memory of past fixes (SQLite or LangGraph's persistent checkpointer) so it learns what worked on your PC
