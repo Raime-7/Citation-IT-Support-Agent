@@ -1,8 +1,6 @@
 <div align="center">
 
-# Windows IT-Support Agent
-
-**An autonomous troubleshooting agent for Windows 11**
+<img src="assets/banner.svg" alt="Windows IT-Support Agent — an autonomous troubleshooting agent for Windows 11" width="100%">
 
 Describe a problem in plain English. The agent plans a fix, asks you to approve it,
 runs it in PowerShell or a real Chromium browser, checks the result, and keeps going

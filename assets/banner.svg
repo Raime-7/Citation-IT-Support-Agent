@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">Windows IT-Support Agent</title>
+  <desc id="bannerDesc">A pink Studio Ghibli inspired watercolor banner with soft clouds, rolling hills, a tiny house, and dandelion seeds.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE6F3"/>
+      <stop offset="45%" stop-color="#FFC6DF"/>
+      <stop offset="78%" stop-color="#FFAED2"/>
+      <stop offset="100%" stop-color="#FF9BC8"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFFDFE" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FFE4F2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFD2E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cloudSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFD9EC" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6A9C9"/>
+      <stop offset="100%" stop-color="#EC8AB5"/>
+    </linearGradient>
+
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EE97BE"/>
+      <stop offset="100%" stop-color="#D96FA5"/>
+    </linearGradient>
+
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DA7CA6"/>
+      <stop offset="100%" stop-color="#B8527F"/>
+    </linearGradient>
+
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D6F6F2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9FDFE4" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <filter id="textGlow" x="-25%" y="-40%" width="150%" height="180%">
+      <feDropShadow dx="0" dy="1" stdDeviation="5" flood-color="#FFF3FA" flood-opacity="0.95"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="12" flood-color="#FFE0F0" flood-opacity="0.7"/>
+    </filter>
+
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <g id="cloud">
+      <ellipse cx="0" cy="0" rx="58" ry="27"/>
+      <ellipse cx="46" cy="8" rx="42" ry="21"/>
+      <ellipse cx="-46" cy="9" rx="38" ry="19"/>
+      <ellipse cx="12" cy="-17" rx="34" ry="23"/>
+      <ellipse cx="-18" cy="-8" rx="30" ry="24"/>
+    </g>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="300" fill="url(#sky)"/>
+
+  <!-- Sun glow -->
+  <ellipse cx="600" cy="150" rx="430" ry="240" fill="url(#sunGlow)"/>
+  <circle cx="945" cy="62" r="26" fill="#FFF7FC" opacity="0.85"/>
+  <circle cx="945" cy="62" r="46" fill="#FFF7FC" opacity="0.25" filter="url(#softBlur)"/>
+
+  <!-- Watercolor speckles -->
+  <g fill="#FFFFFF" opacity="0.28">
+    <circle cx="120" cy="190" r="2"/>
+    <circle cx="260" cy="90" r="1.6"/>
+    <circle cx="540" cy="60" r="2"/>
+    <circle cx="700" cy="110" r="1.7"/>
+    <circle cx="880" cy="150" r="2.2"/>
+    <circle cx="1090" cy="70" r="1.8"/>
+    <circle cx="360" cy="160" r="1.5"/>
+    <circle cx="1020" cy="190" r="2"/>
+  </g>
+
+  <!-- Clouds (back) -->
+  <g fill="url(#cloudSoft)" opacity="0.6">
+    <use href="#cloud" transform="translate(150,78) scale(0.9)"/>
+    <use href="#cloud" transform="translate(1010,86) scale(1.15)"/>
+    <use href="#cloud" transform="translate(700,54) scale(0.62)"/>
+  </g>
+  <!-- Clouds (front) -->
+  <g fill="url(#cloudSoft)" opacity="0.85">
+    <use href="#cloud" transform="translate(340,96) scale(0.72)"/>
+    <use href="#cloud" transform="translate(880,132) scale(0.55)"/>
+    <use href="#cloud" transform="translate(60,138) scale(0.5)"/>
+    <use href="#cloud" transform="translate(1145,150) scale(0.7)"/>
+  </g>
+
+  <!-- Distant hills -->
+  <path d="M0,214 C120,184 220,204 322,194 C432,183 522,210 642,196 C762,182 852,204 962,193 C1062,183 1142,200 1200,189 L1200,300 L0,300 Z" fill="url(#hillFar)" opacity="0.95"/>
+  <!-- Mid hills -->
+  <path d="M0,245 C150,214 262,240 382,228 C522,214 622,242 762,230 C902,218 1022,244 1200,224 L1200,300 L0,300 Z" fill="url(#hillMid)" opacity="0.96"/>
+  <!-- River ribbon -->
+  <path d="M560,300 C600,282 660,272 700,258 C742,243 790,250 824,238" fill="none" stroke="url(#river)" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Tiny house and trees on the mid hill -->
+  <g opacity="0.82">
+    <!-- smoke -->
+    <g fill="#FFFFFF" opacity="0.6">
+      <circle cx="986" cy="205" r="4"/>
+      <circle cx="991" cy="197" r="5"/>
+      <circle cx="997" cy="188" r="6" filter="url(#softBlur)"/>
+    </g>
+    <!-- house -->
+    <rect x="964" y="222" width="30" height="20" rx="2" fill="#8A4A6E"/>
+    <path d="M960,223 L979,209 L998,223 Z" fill="#6F3457"/>
+    <rect x="973" y="230" width="8" height="12" fill="#FFE0EF" opacity="0.85"/>
+    <rect x="983" y="230" width="6" height="6" fill="#FFE0EF" opacity="0.8"/>
+    <!-- trees -->
+    <ellipse cx="930" cy="232" rx="17" ry="14" fill="#A75C86"/>
+    <ellipse cx="918" cy="238" rx="12" ry="10" fill="#96517A"/>
+    <rect x="927" y="240" width="4" height="10" fill="#6F3457"/>
+    <ellipse cx="1042" cy="236" rx="14" ry="12" fill="#A75C86"/>
+    <rect x="1040" y="242" width="4" height="9" fill="#6F3457"/>
+  </g>
+
+  <!-- Near hills -->
+  <path d="M0,278 C180,254 322,272 482,262 C642,252 782,276 942,264 C1062,256 1142,270 1200,261 L1200,300 L0,300 Z" fill="url(#hillNear)" opacity="0.98"/>
+  <!-- Grass tufts -->
+  <g stroke="#8F3F68" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <path d="M90,288 C92,281 96,278 100,276"/>
+    <path d="M96,289 C98,283 102,280 107,279"/>
+    <path d="M250,284 C252,278 256,275 260,273"/>
+    <path d="M256,285 C258,279 262,277 267,276"/>
+    <path d="M560,292 C562,286 566,283 570,281"/>
+    <path d="M1100,286 C1102,280 1106,277 1110,275"/>
+    <path d="M1106,287 C1108,281 1112,279 1117,278"/>
+  </g>
+
+  <!-- Dandelion seeds -->
+  <g stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.9">
+    <g transform="translate(150,110)">
+      <path d="M0,0 L0,14"/>
+      <path d="M0,0 L-5,-6"/><path d="M0,0 L5,-6"/><path d="M0,0 L-3,-8"/><path d="M0,0 L3,-8"/>
+    </g>
+    <g transform="translate(760,86) scale(0.8)">
+      <path d="M0,0 L0,14"/>
+      <path d="M0,0 L-5,-6"/><path d="M0,0 L5,-6"/><path d="M0,0 L-3,-8"/><path d="M0,0 L3,-8"/>
+    </g>
+    <g transform="translate(1080,128) scale(1.1)">
+      <path d="M0,0 L0,14"/>
+      <path d="M0,0 L-5,-6"/><path d="M0,0 L5,-6"/><path d="M0,0 L-3,-8"/><path d="M0,0 L3,-8"/>
+    </g>
+    <g transform="translate(430,72) scale(0.7)">
+      <path d="M0,0 L0,14"/>
+      <path d="M0,0 L-5,-6"/><path d="M0,0 L5,-6"/><path d="M0,0 L-3,-8"/><path d="M0,0 L3,-8"/>
+    </g>
+  </g>
+
+  <!-- Tiny sparkles -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <path d="M1012,104 l2.4,6 6,2.4 -6,2.4 -2.4,6 -2.4,-6 -6,-2.4 6,-2.4 Z"/>
+    <path d="M232,150 l1.8,4.4 4.4,1.8 -4.4,1.8 -1.8,4.4 -1.8,-4.4 -4.4,-1.8 4.4,-1.8 Z"/>
+  </g>
+
+  <!-- Title -->
+  <g filter="url(#textGlow)">
+    <text x="600" y="120" text-anchor="middle"
+          font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+          font-size="60" font-weight="700" fill="#4B1F3F" letter-spacing="1.5">Windows IT-Support Agent</text>
+    <text x="600" y="158" text-anchor="middle"
+          font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+          font-size="24" font-style="italic" fill="#6E2E56" letter-spacing="2.5">by Citation</text>
+    <text x="600" y="190" text-anchor="middle"
+          font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+          font-size="16" font-weight="600" fill="#74335F" letter-spacing="5.5">AN AUTONOMOUS TROUBLESHOOTING AGENT FOR WINDOWS 11</text>
+  </g>
+
+  <!-- Ornament -->
+  <g opacity="0.75">
+    <line x1="470" y1="205" x2="560" y2="205" stroke="#8F3F68" stroke-width="1.4"/>
+    <line x1="640" y1="205" x2="730" y2="205" stroke="#8F3F68" stroke-width="1.4"/>
+    <path d="M600,199 L606,205 L600,211 L594,205 Z" fill="#8F3F68"/>
+  </g>
+</svg>
