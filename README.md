@@ -643,6 +643,4 @@ Commit `.env.example` (with placeholders only) so others know which settings to 
 
 ---
 
-## License
 
-No license file yet. Add one (for example MIT) before publishing if you want others to reuse the code.
